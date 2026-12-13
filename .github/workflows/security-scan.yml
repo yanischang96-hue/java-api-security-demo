@@ -20,8 +20,15 @@ jobs:
 
       - name: Start Spring Boot app
         run: |
-          mvn spring-boot:run &
-          sleep 20
+          mvn spring-boot:run > springboot.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -s http://localhost:8080/v3/api-docs > /dev/null; then
+              echo "Spring Boot is ready"
+              break
+            fi
+            sleep 2
+          done
+          cat springboot.log
 
       - name: Run Schemathesis API security test
         run: |
