@@ -22,7 +22,10 @@ public class SecurityDemoController {
         @ApiResponse(
             responseCode = "400",
             description = "Bad Request",
-            content = @Content(mediaType = MediaType.TEXT_PLAIN_VALUE, schema = @Schema(type = "string"))
+            content = {
+                @Content(mediaType = MediaType.TEXT_PLAIN_VALUE, schema = @Schema(type = "string")),
+                @Content(mediaType = MediaType.APPLICATION_JSON_VALUE, schema = @Schema(type = "string"))
+            }
         ),
         @ApiResponse(
             responseCode = "415",
